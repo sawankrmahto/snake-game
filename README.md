@@ -9,3 +9,4 @@ A modern Snake Game built using HTML, CSS, and JavaScript.
 - Responsive gameplay
 
 ## Play Game
+https://github.com/sawankrmahto/snake-game.git
