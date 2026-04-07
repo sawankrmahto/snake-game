@@ -1,7 +1,7 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-// 🔥 SETTINGS
+//  SETTINGS
 const gridSize = 20;
 
 // Force perfect grid alignment
@@ -11,10 +11,10 @@ canvas.height = Math.floor(canvas.height / gridSize) * gridSize;
 const tileCountX = canvas.width / gridSize;
 const tileCountY = canvas.height / gridSize;
 
-// 🎮 GAME VARIABLES
+//  GAME VARIABLES
 let snake, direction, food, score, gameLoop, speed;
 
-// 🚀 START GAME
+// START GAME
 function startGame() {
     snake = [{ x: 10, y: 10 }];
     direction = { x: 1, y: 0 };
@@ -29,16 +29,16 @@ function startGame() {
     gameLoop = setInterval(drawGame, speed);
 }
 
-// 🎮 MAIN GAME LOOP
+//  MAIN GAME LOOP
 function drawGame() {
     moveSnake();
 
-    // 🍎 Eat food FIRST
+    //  Eat food FIRST
     if (snake[0].x === food.x && snake[0].y === food.y) {
         score++;
         document.getElementById("score").innerText = score;
 
-        // ⚡ Increase speed
+        //  Increase speed
         if (speed > 60) {
             speed -= 5;
             clearInterval(gameLoop);
@@ -50,7 +50,7 @@ function drawGame() {
         snake.pop();
     }
 
-    // 💥 Collision check
+    //  Collision check
     if (checkCollision()) {
         clearInterval(gameLoop);
         alert("Game Over! Score: " + score);
@@ -60,7 +60,7 @@ function drawGame() {
     drawCanvas();
 }
 
-// 🐍 MOVE SNAKE
+//  MOVE SNAKE
 function moveSnake() {
     const head = {
         x: snake[0].x + direction.x,
@@ -70,7 +70,7 @@ function moveSnake() {
     snake.unshift(head);
 }
 
-// 💥 COLLISION CHECK
+//  COLLISION CHECK
 function checkCollision() {
     const head = snake[0];
 
@@ -92,13 +92,13 @@ function checkCollision() {
     return false;
 }
 
-// 🎨 DRAW EVERYTHING
+//  DRAW EVERYTHING
 function drawCanvas() {
     // Clear canvas
     ctx.fillStyle = "black";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // 🐍 Snake (rounded modern look)
+    //  Snake (rounded modern look)
     snake.forEach((part, index) => {
         ctx.fillStyle = index === 0 ? "#00ffcc" : "#00cc99";
 
@@ -113,7 +113,7 @@ function drawCanvas() {
         ctx.fill();
     });
 
-    // 🍎 Food (perfectly aligned circle)
+    //  Food (perfectly aligned circle)
     ctx.fillStyle = "red";
     ctx.beginPath();
     ctx.arc(
@@ -126,7 +126,7 @@ function drawCanvas() {
     ctx.fill();
 }
 
-// 🍎 RANDOM FOOD (SAFE SPAWN)
+//  RANDOM FOOD (SAFE SPAWN)
 function randomFood() {
     let newFood;
 
@@ -136,7 +136,7 @@ function randomFood() {
             y: Math.floor(Math.random() * tileCountY)
         };
 
-        // ❌ Avoid snake body
+        //  Avoid snake body
         let onSnake = snake.some(part =>
             part.x === newFood.x && part.y === newFood.y
         );
@@ -147,7 +147,7 @@ function randomFood() {
     return newFood;
 }
 
-// 🎮 CONTROLS
+//  CONTROLS
 document.addEventListener("keydown", e => {
     switch (e.key) {
         case "ArrowUp":
